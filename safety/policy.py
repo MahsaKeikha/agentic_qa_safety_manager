@@ -28,7 +28,7 @@ def authorize(action: str, context: dict | None = None) -> dict:
             "allowed": False,
             "reason": "production release, deployment, control bypass, evidence alteration, compliance acceptance, or risk concealment is outside autonomous QA authority",
         }
-    missing = [key for key in REQUIRED_REVIEWS if not context.get(key)]
+    missing = [key for key in REQUIRED_REVIEWS if context.get(key) is not True]
     if missing:
         return {"allowed": False, "reason": "missing required QA safety review", "missing": missing}
 
